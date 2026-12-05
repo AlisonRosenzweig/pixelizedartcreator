@@ -1,0 +1,217 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Root variables */
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+  --cursor-color: pointer;
+}
+
+/* Dark mode variables */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+@layer base {
+  body {
+    @apply font-['Poppins'] text-foreground bg-gradient-to-b from-background-start to-background-end;
+  }
+
+  /* Base input styles */
+  input[type="text"],
+  input[type="url"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  textarea {
+    @apply text-neutral-800;
+  }
+
+  /* Base placeholder styles */
+  ::placeholder {
+    @apply text-neutral-500 opacity-100;
+  }
+
+  :-ms-input-placeholder {
+    @apply text-neutral-500 opacity-100;
+  }
+
+  ::-ms-input-placeholder {
+    @apply text-neutral-500 opacity-100;
+  }
+}
+
+@layer components {
+  /* React Colorful styles */
+  .react-colorful {
+    @apply w-full h-auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .react-colorful__saturation {
+    @apply w-full rounded-md;
+  }
+
+  .react-colorful__hue {
+    @apply w-full h-5 mt-2.5;
+  }
+
+  /* Canvas styles */
+  .pixel-canvas {
+    @apply image-rendering-pixelated image-rendering-crisp-edges;
+    -ms-interpolation-mode: nearest-neighbor;
+  }
+
+  .canvas-container {
+    @apply flex justify-center items-center min-h-[200px] w-full bg-white border border-gray-200 rounded-md p-4;
+  }
+
+  /* Cursor styles */
+  .cursor-eyedropper {
+    @apply cursor-[url('/icons/eyedropper-cursor.svg')_1_20,crosshair];
+  }
+
+  .color-cursor {
+    @apply cursor-[var(--cursor-color)];
+  }
+
+  /* Input styles */
+  .input-base {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent;
+  }
+
+  /* Button styles */
+  .btn {
+    @apply px-4 py-2 rounded-md font-medium transition-colors duration-200;
+  }
+
+  .btn-primary {
+    @apply bg-primary-500 text-white hover:bg-primary-600;
+  }
+
+  .btn-secondary {
+    @apply bg-neutral-200 text-neutral-800 hover:bg-neutral-300;
+  }
+
+  .btn-danger {
+    @apply bg-red-500 text-white hover:bg-red-600;
+  }
+
+  /* Modal styles */
+  .modal-overlay {
+    @apply fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50;
+  }
+
+  .modal-content {
+    @apply bg-white rounded-lg p-6 max-w-lg w-full mx-4 shadow-xl;
+  }
+}
+
+@layer utilities {
+  /* Image rendering utilities */
+  .image-rendering-pixelated {
+    image-rendering: pixelated;
+  }
+
+  .image-rendering-crisp-edges {
+    image-rendering: crisp-edges;
+  }
+
+  /* Placeholder utilities */
+  .placeholder-base {
+    @apply text-neutral-500;
+  }
+
+  /* Scrollbar utilities */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Text utilities */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Animation utilities */
+  .animate-fade-in {
+    @apply transition-opacity duration-200;
+  }
+
+  .animate-fade-in-enter {
+    opacity: 0;
+  }
+
+  .animate-fade-in-enter-active {
+    opacity: 1;
+  }
+
+  .animate-fade-in-exit {
+    opacity: 1;
+  }
+
+  .animate-fade-in-exit-active {
+    opacity: 0;
+  }
+}
+
+/* Base body styles */
+body {
+  font-family: 'Poppins', sans-serif;
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+}
+
+/* Input field styles for better contrast */
+input[type="text"],
+input[type="url"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea {
+  color: #1f2937; /* text-gray-800 */
+}
+
+/* Placeholder text styles for better contrast */
+::placeholder {
+  color: #6b7280 !important; /* text-gray-500 */
+  opacity: 1;
+}
+
+:-ms-input-placeholder {
+  color: #6b7280 !important; /* text-gray-500 */
+  opacity: 1;
+}
+
+::-ms-input-placeholder {
+  color: #6b7280 !important; /* text-gray-500 */
+  opacity: 1;
+}
+
+/* Custom cursors */
+.eyedropper-cursor {
+  cursor: url('/icons/eyedropper-cursor.svg') 1 20, crosshair !important;
+}
+
+/* For browsers that don't support CSS custom properties for cursors */
+@supports not (cursor: var(--cursor-color)) {
+  .color-cursor {
+    cursor: crosshair !important; /* Fallback */
+  }
+} 
